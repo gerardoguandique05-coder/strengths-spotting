@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strengths-Spotting · Tyrion Lannister</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8d08a;
+    --gold-dark: #8b6914;
+    --crimson: #8b1a1a;
+    --crimson-light: #c0392b;
+    --stone: #1a1a1a;
+    --stone-mid: #2a2520;
+    --stone-light: #3d3730;
+    --parchment: #f5ead0;
+    --parchment-dark: #d4c4a0;
+    --ash: #8a8070;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--stone);
+    color: var(--parchment);
+    font-family: 'Crimson Text', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── Background texture ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(139,26,26,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.06) 0%, transparent 50%),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(255,255,255,0.01) 2px,
+        rgba(255,255,255,0.01) 4px
+      );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .screen {
+    display: none;
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+  }
+  .screen.active { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+  /* ── Divider ornament ── */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem auto;
+    max-width: 400px;
+  }
+  .ornament::before, .ornament::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-dark), transparent);
+  }
+  .ornament span { color: var(--gold); font-size: 1.2rem; }
+
+  /* ══════════════════════════════
+     SCREEN 0 — INTRO
+  ══════════════════════════════ */
+  #s0 {
+    text-align: center;
+    padding: 3rem 2rem;
+    gap: 0;
+  }
+
+  .sigil {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    animation: flicker 4s ease-in-out infinite;
+  }
+
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    92% { opacity: 1; }
+    93% { opacity: 0.6; }
+    94% { opacity: 1; }
+    96% { opacity: 0.7; }
+    97% { opacity: 1; }
+  }
+
+  .kicker {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  h1.title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--gold);
+    text-shadow: 0 0 40px rgba(201,168,76,0.3);
+    margin-bottom: 0.5rem;
+  }
+
+  h2.subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.9rem, 2vw, 1.3rem);
+    font-weight: 400;
+    color: var(--ash);
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+  }
+
+  .lore {
+    max-width: 560px;
+    margin: 0 auto 2.5rem;
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: var(--parchment-dark);
+    font-style: italic;
+  }
+
+  .quote-block {
+    border-left: 2px solid var(--gold-dark);
+    padding: 1rem 1.5rem;
+    margin: 0 auto 2.5rem;
+    max-width: 500px;
+    text-align: left;
+    background: rgba(201,168,76,0.04);
+  }
+  .quote-block p { font-size: 1.1rem; font-style: italic; color: var(--parchment); line-height: 1.7; }
+  .quote-block cite { font-size: 0.85rem; color: var(--gold-dark); font-style: normal; display: block; margin-top: 0.5rem; font-family: 'Cinzel', serif; letter-spacing: 0.05em; }
+
+  /* ── Buttons ── */
+  .btn {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.9rem 2.5rem;
+    border: 1px solid var(--gold-dark);
+    background: transparent;
+    color: var(--gold);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+    z-index: -1;
+  }
+  .btn:hover::before { transform: scaleX(1); }
+  .btn:hover { color: var(--stone); border-color: var(--gold); }
+
+  .btn-primary {
+    background: var(--gold-dark);
+    color: var(--stone);
+    border-color: var(--gold);
+    font-size: 0.95rem;
+    padding: 1rem 3rem;
+  }
+  .btn-primary::before { background: var(--gold-light); }
+  .btn-primary:hover { color: var(--stone); }
+
+  /* ══════════════════════════════
+     SCREEN 1 — INSTRUCTIONS
+  ══════════════════════════════ */
+  #s1 { padding: 3rem 2rem; text-align: center; gap: 1.5rem; }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .instruction-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .instruction-card {
+    border: 1px solid var(--stone-light);
+    padding: 1.5rem 1rem;
+    background: rgba(255,255,255,0.02);
+    text-align: center;
+  }
+  .instruction-card .num {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    color: var(--gold-dark);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .instruction-card p { font-size: 0.95rem; color: var(--parchment-dark); line-height: 1.6; }
+
+  /* ══════════════════════════════
+     SCREENS 2-4 — QUESTIONS
+  ══════════════════════════════ */
+  .question-screen {
+    padding: 2.5rem 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%;
+    gap: 0;
+  }
+
+  .progress-bar-wrap {
+    width: 100%;
+    height: 2px;
+    background: var(--stone-light);
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--gold-dark), var(--gold));
+    transition: width 0.6s ease;
+  }
+  .progress-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--ash);
+    text-align: right;
+    margin-top: 0.4rem;
+  }
+
+  .scene-tag {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--crimson-light);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .scene-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+  }
+
+  .scene-description {
+    font-size: 1.1rem;
+    line-height: 1.85;
+    color: var(--parchment-dark);
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    border: 1px solid var(--stone-light);
+    background: rgba(255,255,255,0.02);
+    font-style: italic;
+  }
+
+  .question-prompt {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    color: var(--ash);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .option-btn {
+    font-family: 'Crimson Text', serif;
+    font-size: 1rem;
+    padding: 0.9rem 1.25rem;
+    border: 1px solid var(--stone-light);
+    background: rgba(255,255,255,0.02);
+    color: var(--parchment-dark);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.25s ease;
+    line-height: 1.4;
+  }
+  .option-btn:hover { border-color: var(--gold-dark); color: var(--parchment); background: rgba(201,168,76,0.06); }
+  .option-btn.selected { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.1); }
+  .option-btn.correct { border-color: #4caf50; color: #81c784; background: rgba(76,175,80,0.1); }
+  .option-btn.wrong { border-color: var(--crimson-light); color: #e57373; background: rgba(139,26,26,0.15); }
+  .option-btn:disabled { cursor: default; }
+
+  .feedback-box {
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+    line-height: 1.7;
+    display: none;
+  }
+  .feedback-box.correct { border: 1px solid rgba(76,175,80,0.4); background: rgba(76,175,80,0.06); color: #a5d6a7; }
+  .feedback-box.wrong { border: 1px solid rgba(192,57,43,0.4); background: rgba(139,26,26,0.1); color: #ef9a9a; }
+  .feedback-box.show { display: block; }
+  .feedback-box strong { font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 0.1em; display: block; margin-bottom: 0.5rem; }
+
+  /* ══════════════════════════════
+     SCREEN 5 — RESULT
+  ══════════════════════════════ */
+  #s5 { padding: 3rem 2rem; text-align: center; gap: 0; }
+
+  .score-ring {
+    width: 120px;
+    height: 120px;
+    border: 2px solid var(--gold-dark);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    background: rgba(201,168,76,0.05);
+  }
+  .score-number {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .score-denom {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    color: var(--ash);
+    letter-spacing: 0.1em;
+  }
+
+  .verdict {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .verdict-text {
+    max-width: 580px;
+    margin: 0 auto 1.5rem;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--parchment-dark);
+    font-style: italic;
+  }
+
+  .strengths-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+  }
+  .strength-chip {
+    border: 1px solid var(--stone-light);
+    padding: 0.75rem;
+    text-align: center;
+  }
+  .strength-chip .icon { font-size: 1.5rem; display: block; margin-bottom: 0.3rem; }
+  .strength-chip .name { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.08em; color: var(--gold-dark); }
+
+  .return-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 1.1rem 2.5rem;
+    border: 1px solid var(--gold);
+    background: linear-gradient(135deg, var(--gold-dark), #a07820);
+    color: var(--stone);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    margin-top: 0.5rem;
+  }
+  .return-btn:hover { background: linear-gradient(135deg, var(--gold), var(--gold-light)); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.25); }
+  .return-btn .arrow { font-size: 1.1rem; }
+
+  .small-note {
+    font-size: 0.85rem;
+    color: var(--ash);
+    margin-top: 1rem;
+    font-style: italic;
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .screen.active > * { animation: fadeUp 0.6s ease forwards; }
+  .screen.active > *:nth-child(2) { animation-delay: 0.1s; opacity: 0; }
+  .screen.active > *:nth-child(3) { animation-delay: 0.2s; opacity: 0; }
+  .screen.active > *:nth-child(4) { animation-delay: 0.3s; opacity: 0; }
+  .screen.active > *:nth-child(5) { animation-delay: 0.4s; opacity: 0; }
+  .screen.active > *:nth-child(6) { animation-delay: 0.5s; opacity: 0; }
+  .screen.active > *:nth-child(7) { animation-delay: 0.6s; opacity: 0; }
+
+  /* scrollable on small screens */
+  @media (max-width: 600px) {
+    .options-grid { grid-template-columns: 1fr; }
+    .instruction-grid { grid-template-columns: 1fr; }
+    .strengths-summary { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ SCREEN 0: INTRO ══ -->
+<section id="s0" class="screen active">
+  <div class="sigil">⚔️</div>
+  <p class="kicker">Bienestar Total · Ciclo II 2026 · Un easter egg de Strengths-Spotting</p>
+  <h1 class="title">¿Puedes ver<br>las fortalezas?</h1>
+  <h2 class="subtitle">Un reto de Strengths-Spotting · Tyrion Lannister</h2>
+
+  <div class="ornament"><span>✦</span></div>
+
+  <p class="lore">
+    Has encontrado algo que la mayoría no encontrará.<br>
+    Tres escenas. Tres fortalezas ocultas. Una pregunta:<br>
+    ¿las puedes identificar antes de que te las revelen?
+  </p>
+
+  <div class="quote-block">
+    <p>"Un hombre que lee tiene una cierta ventaja sobre aquel que no lee. Bebo y sé cosas."</p>
+    <cite>— Tyrion Lannister, Game of Thrones T6</cite>
+  </div>
+
+  <button class="btn btn-primary" onclick="goTo('s1')">Entrar al desafío</button>
+  <p class="small-note" style="margin-top:1.5rem;">3 escenas · ~3 minutos · sin trampa posible</p>
+</section>
+
+<!-- ══ SCREEN 1: INSTRUCTIONS ══ -->
+<section id="s1" class="screen">
+  <p class="kicker">Cómo funciona</p>
+  <h2 class="section-title">El Strengths-Spotting<br>es una habilidad. Entrénala.</h2>
+
+  <div class="ornament"><span>✦</span></div>
+
+  <div class="instruction-grid">
+    <div class="instruction-card">
+      <span class="num">I</span>
+      <p>Leerás una escena real de la serie con lo que Tyrion dice o hace.</p>
+    </div>
+    <div class="instruction-card">
+      <span class="num">II</span>
+      <p>Elegirás cuál fortaleza del modelo VIA está en acción en esa escena.</p>
+    </div>
+    <div class="instruction-card">
+      <span class="num">III</span>
+      <p>Al final verás tu resultado y podrás volver a la presentación completa.</p>
+    </div>
+  </div>
+
+  <div class="ornament"><span>✦</span></div>
+
+  <p style="font-size:1rem; color:var(--ash); font-style:italic; max-width:460px; text-align:center; margin-bottom:2rem;">
+    Peterson y Seligman (2004) afirman que identificar fortalezas en otros desarrolla el propio vocabulario de fortalezas. Estás a punto de comprobarlo.
+  </p>
+
+  <button class="btn btn-primary" onclick="startQuiz()">Comenzar</button>
+</section>
+
+<!-- ══ SCREENS 2-4: QUESTIONS (generated by JS) ══ -->
+<section id="s2" class="screen question-screen"></section>
+<section id="s3" class="screen question-screen"></section>
+<section id="s4" class="screen question-screen"></section>
+
+<!-- ══ SCREEN 5: RESULT ══ -->
+<section id="s5" class="screen">
+  <p class="kicker">Resultado · Strengths-Spotting</p>
+  <div class="score-ring">
+    <span class="score-number" id="scoreNum">0</span>
+    <span class="score-denom">de 3</span>
+  </div>
+  <h2 class="verdict" id="verdictTitle">—</h2>
+  <div class="ornament"><span>✦</span></div>
+  <p class="verdict-text" id="verdictText">—</p>
+
+  <div class="strengths-summary">
+    <div class="strength-chip">
+      <span class="icon">⚖️</span>
+      <span class="name">Perspectiva<br><span style="color:var(--ash);font-family:'Crimson Text',serif;font-size:0.8rem;letter-spacing:0">Sabiduría</span></span>
+    </div>
+    <div class="strength-chip">
+      <span class="icon">🤝</span>
+      <span class="name">Inteligencia Social<br><span style="color:var(--ash);font-family:'Crimson Text',serif;font-size:0.8rem;letter-spacing:0">Humanidad</span></span>
+    </div>
+    <div class="strength-chip">
+      <span class="icon">🔥</span>
+      <span class="name">Autorregulación<br><span style="color:var(--ash);font-family:'Crimson Text',serif;font-size:0.8rem;letter-spacing:0">Templanza</span></span>
+    </div>
+  </div>
+
+  <p style="font-size:1rem; color:var(--parchment-dark); font-style:italic; max-width:520px; text-align:center; margin-bottom:2rem; line-height:1.8;">
+    Acabas de hacer Strengths-Spotting — exactamente lo que describe Peterson y Seligman (2004). Ahora vuelve a la presentación para ver el análisis completo.
+  </p>
+
+  <a id="returnBtn" href="https://www.canva.com/design/DAHL9Kz4XpI/view" target="_blank" class="return-btn">
+    <span class="arrow">📜</span>
+    Ver la presentación completa
+    <span class="arrow">→</span>
+  </a>
+  <p class="small-note">Se abrirá el PDF en una nueva pestaña.</p>
+</section>
+
+<script>
+  const questions = [
+    {
+      scene: "Escena I — La Batalla del Agua Negra (T2E9)",
+      description: "El rey Joffrey entra en pánico ante la flota de Stannis Baratheon y abandona la defensa de la ciudad. Tyrion, sin entrenamiento militar, toma el mando. Analiza la geografía del puerto, el comportamiento del fuego valyrio, la psicología del enemigo y el estado emocional de sus propias tropas —todo simultáneamente— y ordena lanzar el fuego antes de que la flota llegue a tierra. La ciudad sobrevive. Nadie más en la sala había visto esa solución.",
+      question: "¿Qué fortaleza VIA está demostrando Tyrion en esta escena?",
+      options: [
+        "Valentía — Virtud: Coraje",
+        "Perspectiva — Virtud: Sabiduría",
+        "Liderazgo — Virtud: Justicia",
+        "Prudencia — Virtud: Templanza"
+      ],
+      correct: 1,
+      feedbackCorrect: "Exacto. Peterson y Seligman (2004) describen la perspectiva como la capacidad de integrar información compleja para tomar decisiones que otros no pueden tomar. Tyrion no reacciona —analiza el sistema completo. Eso es sabiduría práctica en acción.",
+      feedbackWrong: "La respuesta es Perspectiva (Virtud: Sabiduría). Tyrion no actúa por valentía ciega ni por liderazgo carismático: ve el sistema completo —geografía, timing, psicología— donde nadie más lo ve. Esa integración de información compleja es exactamente lo que Peterson y Seligman (2004) llaman perspectiva."
+    },
+    {
+      scene: "Escena II — Las negociaciones del Consejo (T2)",
+      description: "Para asegurar alianzas militares cruciales, Tyrion negocia en secreto con tres señores rivales. A cada uno le ofrece algo diferente: al primero, tierras que ambiciona desde hace décadas; al segundo, el reconocimiento y honor que siente que le han negado; al tercero, la oportunidad de venganza contra un enemigo antiguo. No usa el mismo argumento para todos. Lee qué mueve a cada persona y habla directamente a esa necesidad. Los tres aceptan.",
+      question: "¿Qué fortaleza VIA está demostrando Tyrion en esta escena?",
+      options: [
+        "Perspectiva — Virtud: Sabiduría",
+        "Autorregulación — Virtud: Templanza",
+        "Inteligencia Social — Virtud: Humanidad",
+        "Amor por el aprendizaje — Virtud: Sabiduría"
+      ],
+      correct: 2,
+      feedbackCorrect: "Correcto. La inteligencia social según Peterson y Seligman (2004) es la conciencia de qué motiva a cada persona y la capacidad de adaptarse a ello. Tyrion no convence —comprende. Esa es la diferencia entre manipulación y genuina inteligencia social.",
+      feedbackWrong: "La respuesta es Inteligencia Social (Virtud: Humanidad). Peterson y Seligman (2004) la definen como la conciencia de las motivaciones y sentimientos ajenos. Tyrion no usa el mismo mensaje para todos —lee a cada persona individualmente. Eso es inteligencia social madura, no estrategia fría."
+    },
+    {
+      scene: "Escena III — El Juicio por Regicidio (T4E6)",
+      description: "Tyrion es juzgado por el asesinato del rey Joffrey, un crimen que no cometió. El tribunal está diseñado para condenarlo. Los testigos son falsos. Su propia familia lo traiciona. En el momento de máxima humillación —cuando un antiguo amor testifica en su contra con mentiras— Tyrion siente la rabia acumulada de toda una vida de injusticia. En lugar de derrumbarse o explotar, identifica el único movimiento que tiene disponible y lo ejecuta con frialdad absoluta: exige un juicio por combate. La decisión le salva la vida.",
+      question: "¿Qué fortaleza VIA está demostrando Tyrion en esta escena?",
+      options: [
+        "Inteligencia Social — Virtud: Humanidad",
+        "Esperanza — Virtud: Trascendencia",
+        "Perspectiva — Virtud: Sabiduría",
+        "Autorregulación — Virtud: Templanza"
+      ],
+      correct: 3,
+      feedbackCorrect: "Perfecto. Peterson y Seligman (2004) describen la autorregulación como la capacidad de elegir deliberadamente cómo actuar a pesar de los propios impulsos. Tyrion siente la rabia —no la suprime. La convierte en el único movimiento posible. Eso es autorregulación al servicio del florecimiento.",
+      feedbackWrong: "La respuesta es Autorregulación (Virtud: Templanza). Según Peterson y Seligman (2004), la autorregulación no es frialdad —es precisión emocional. Tyrion no suprime lo que siente: dirige esa energía exactamente donde necesita ir. La emoción se convierte en combustible, no en obstáculo."
+    }
+  ];
+
+  let score = 0;
+  let currentQ = 0;
+
+  function goTo(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0,0);
+  }
+
+  function startQuiz() {
+    score = 0;
+    currentQ = 0;
+    renderQuestion(0);
+    goTo('s2');
+  }
+
+  function renderQuestion(index) {
+    const q = questions[index];
+    const screenId = 's' + (index + 2);
+    const screen = document.getElementById(screenId);
+    const progress = ((index + 1) / 3) * 100;
+
+    screen.innerHTML = `
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" style="width:${progress}%"></div>
+        <p class="progress-label">Escena ${index+1} de 3</p>
+      </div>
+      <p class="scene-tag">${q.scene}</p>
+      <h2 class="scene-title">${q.question}</h2>
+      <div class="scene-description">${q.description}</div>
+      <p class="question-prompt">Identifica la fortaleza VIA</p>
+      <div class="options-grid" id="opts-${index}">
+        ${q.options.map((opt, i) => `
+          <button class="option-btn" onclick="selectAnswer(${index}, ${i})" id="opt-${index}-${i}">${opt}</button>
+        `).join('')}
+      </div>
+      <div class="feedback-box" id="fb-${index}"></div>
+      <div style="text-align:right; margin-top:0.5rem;">
+        <button class="btn" id="next-${index}" style="display:none;" onclick="nextQuestion(${index})">
+          ${index < 2 ? 'Siguiente escena →' : 'Ver mi resultado →'}
+        </button>
+      </div>
+    `;
+  }
+
+  function selectAnswer(qIndex, optIndex) {
+    const q = questions[qIndex];
+    const opts = document.querySelectorAll(`#opts-${qIndex} .option-btn`);
+    const fb = document.getElementById(`fb-${qIndex}`);
+    const nextBtn = document.getElementById(`next-${qIndex}`);
+
+    opts.forEach(btn => btn.disabled = true);
+
+    if (optIndex === q.correct) {
+      score++;
+      opts[optIndex].classList.add('correct');
+      fb.className = 'feedback-box correct show';
+      fb.innerHTML = `<strong>✦ Correcto</strong>${q.feedbackCorrect}`;
+    } else {
+      opts[optIndex].classList.add('wrong');
+      opts[q.correct].classList.add('correct');
+      fb.className = 'feedback-box wrong show';
+      fb.innerHTML = `<strong>✦ No exactamente</strong>${q.feedbackWrong}`;
+    }
+
+    nextBtn.style.display = 'inline-block';
+  }
+
+  function nextQuestion(current) {
+    if (current < 2) {
+      renderQuestion(current + 1);
+      goTo('s' + (current + 3));
+    } else {
+      showResult();
+    }
+  }
+
+  function showResult() {
+    const scoreEl = document.getElementById('scoreNum');
+    const titleEl = document.getElementById('verdictTitle');
+    const textEl = document.getElementById('verdictText');
+
+    scoreEl.textContent = score;
+
+    const verdicts = [
+      {
+        title: "El Imp te superó esta vez.",
+        text: "Tyrion diría: \"La primera lección es que la mayoría de los hombres no pueden leer a los demás.\" Las fortalezas de carácter se vuelven visibles con práctica. Peterson y Seligman (2004) llaman a esto desarrollar el vocabulario de fortalezas — y empieza exactamente aquí, con intentos como este."
+      },
+      {
+        title: "Tienes el ojo del consejero.",
+        text: "Identificaste parte de lo que hace a Tyrion extraordinario. Peterson y Seligman (2004) argumentan que quienes practican el Strengths-Spotting mejoran sus relaciones y su propia consciencia de fortalezas. Ya estás en ese camino."
+      },
+      {
+        title: "Eres digno de la Mano del Rey.",
+        text: "Identificaste las tres fortalezas correctamente antes de que te las revelaran. Eso es exactamente lo que Peterson y Seligman (2004) describen como Strengths-Spotting en su forma más desarrollada: ver en otros lo que la mayoría no puede nombrar. Acabas de vivir el ejercicio desde adentro."
+      }
+    ];
+
+    const v = verdicts[score];
+    titleEl.textContent = v.title;
+    textEl.textContent = v.text;
+
+    goTo('s5');
+  }
+
+  // Pre-render questions on load
+  window.addEventListener('load', () => {
+    questions.forEach((_, i) => renderQuestion(i));
+  });
+</script>
+</body>
+</html>
